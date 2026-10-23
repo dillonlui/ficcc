@@ -25,7 +25,7 @@ export const splashPage = defineType({
       name: 'churchNameZh',
       title: 'Church Name (Chinese)',
       type: 'string',
-      initialValue: '以撒迦中华基督教会',
+      initialValue: '伊的家華人基督教會',
     }),
   ],
   preview: {

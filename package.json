@@ -26,7 +26,9 @@
     "audit": "npm audit --audit-level=moderate",
     "test": "vitest run",
     "test:a11y": "npx @axe-core/cli http://localhost:4321/ http://localhost:4321/en/ http://localhost:4321/en/about/ http://localhost:4321/en/contact/ http://localhost:4321/en/privacy/ http://localhost:4321/zh/ http://localhost:4321/zh/contact/ http://localhost:4321/zh/privacy/ --load-delay 1000 --exit",
-    "test:e2e": "npx playwright test"
+    "test:e2e": "npx playwright test",
+    "logos:generate": "node scripts/generate-logos.mjs",
+    "sanity:replace:church-logos": "tsx sanity/migrations/replace-church-logos.ts"
   },
   "dependencies": {
     "@astrojs/react": "^6.0.4",
