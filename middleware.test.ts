@@ -1,9 +1,5 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import middleware from './middleware';
-
-vi.mock('@vercel/edge', () => ({
-  next: () => new Response(null, { status: 200 }),
-}));
 
 describe('language gateway middleware', () => {
   it('redirects root visitors with English preference to /en/', () => {
@@ -31,7 +27,7 @@ describe('language gateway middleware', () => {
   it('shows the splash when no language preference is set', () => {
     const response = middleware(new Request('https://ficcc.org/'));
 
-    expect(response.status).toBe(200);
+    expect(response.headers.get('x-middleware-next')).toBe('1');
   });
 
   it('shows the splash when chooselang is requested', () => {
@@ -41,7 +37,7 @@ describe('language gateway middleware', () => {
       }),
     );
 
-    expect(response.status).toBe(200);
+    expect(response.headers.get('x-middleware-next')).toBe('1');
   });
 
   it('does not intercept language-specific routes', () => {
@@ -51,6 +47,6 @@ describe('language gateway middleware', () => {
       }),
     );
 
-    expect(response.status).toBe(200);
+    expect(response.headers.get('x-middleware-next')).toBe('1');
   });
 });

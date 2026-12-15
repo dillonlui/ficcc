@@ -1,12 +1,12 @@
 /**
- * Vercel Edge Middleware — redirects returning visitors from splash (/)
+ * Vercel routing middleware — redirects returning visitors from splash (/)
  * to their preferred language based on the lang-pref cookie.
  *
  * Only intercepts exact requests to "/". All other routes pass through.
  * ?chooselang query param bypasses the redirect (dev convenience).
  */
 
-import { next } from '@vercel/edge';
+import { next } from '@vercel/functions';
 
 export default function middleware(request: Request) {
   const url = new URL(request.url);
@@ -37,4 +37,5 @@ export default function middleware(request: Request) {
 
 export const config = {
   matcher: '/',
+  runtime: 'nodejs',
 };
